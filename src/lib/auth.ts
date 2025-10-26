@@ -8,10 +8,10 @@ import { NextRequest } from "next/server";
  * @returns true if the API key is valid, false otherwise
  */
 export function validateApiKey(request: NextRequest): boolean {
-  const apiKey = process.env.ZAPIER_API_KEY;
+  const apiKey = process.env.SCHOLARSHIP_RSS_API_KEY;
 
   if (!apiKey) {
-    console.error("ZAPIER_API_KEY environment variable is not set");
+    console.error("SCHOLARSHIP_RSS_API_KEY environment variable is not set");
     return false;
   }
 

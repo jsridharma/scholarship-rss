@@ -15,7 +15,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-That's it! No Vercel KV setup required for local development.
+That's it! No Upstash Redis setup required for local development.
 
 ## How Local Development Works
 
@@ -51,21 +51,21 @@ When you add/delete scholarships:
 ### Minimum Required (.env.local)
 
 ```env
-ZAPIER_API_KEY=your-secret-api-key-here
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
+SCHOLARSHIP_RSS_API_KEY=your-secret-api-key-here
+SCHOLARSHIP_RSS_SITE_URL=http://localhost:3000
 ```
 
-You can use any value for `ZAPIER_API_KEY` during local testing.
+You can use any value for `SCHOLARSHIP_RSS_API_KEY` during local testing.
 
 ### Not Required Locally
 
 These are only needed in production:
 
 ```env
-KV_URL=
-KV_REST_API_URL=
-KV_REST_API_TOKEN=
-KV_REST_API_READ_ONLY_TOKEN=
+SCHOLARSHIP_RSS_REDIS_URL=
+SCHOLARSHIP_RSS_REDIS_REST_URL=
+SCHOLARSHIP_RSS_REDIS_REST_TOKEN=
+SCHOLARSHIP_RSS_REDIS_REST_READ_ONLY_TOKEN=
 ```
 
 ## Testing the API
@@ -312,7 +312,7 @@ POST /api/scholarships 201 in 22ms (compile: 11ms, render: 11ms)
 
 ```bash
 # In .env.local
-ZAPIER_API_KEY=your-secret-api-key-here
+SCHOLARSHIP_RSS_API_KEY=your-secret-api-key-here
 
 # In your curl command
 -H "X-API-Key: your-secret-api-key-here"
@@ -323,7 +323,7 @@ ZAPIER_API_KEY=your-secret-api-key-here
 **Expected Behavior:** Data resets when dev server restarts. This is intentional!
 
 **If you need persistence during development:**
-- Use the production Vercel KV (not recommended for testing)
+- Use the production Upstash Redis (not recommended for testing)
 - Or run a local Redis instance and modify the data layer
 
 ### Port Already in Use
@@ -351,19 +351,19 @@ The app automatically detects the environment:
 | Environment | NODE_ENV | Storage | Detection Log |
 |-------------|----------|---------|---------------|
 | Local Dev | `development` | In-memory | `Using development mock storage` |
-| Vercel Preview | `production` | Vercel KV | `Using production storage (Vercel KV)` |
-| Vercel Production | `production` | Vercel KV | `Using production storage (Vercel KV)` |
+| Vercel Preview | `production` | Upstash Redis | `Using production storage (Upstash Redis)` |
+| Vercel Production | `production` | Upstash Redis | `Using production storage (Upstash Redis)` |
 
 ### Switching Storage (Advanced)
 
-To force using Vercel KV locally (not recommended):
+To force using Upstash Redis locally (not recommended):
 
 ```bash
 # Set environment variable
 NODE_ENV=production npm run dev
 ```
 
-This will attempt to connect to Vercel KV. You'll need all KV environment variables set.
+This will attempt to connect to Upstash Redis. You'll need all KV environment variables set.
 
 ## Next Steps
 

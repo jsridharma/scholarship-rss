@@ -12,7 +12,7 @@ The Scholarship RSS Feed Service is built on **Next.js 14+** (App Router) and de
 |-------|------------|---------|
 | **Framework** | Next.js 14+ (App Router) | React framework with server-side rendering |
 | **Language** | TypeScript | Type safety and better DX |
-| **Database** | Vercel KV (Redis) | Serverless key-value storage |
+| **Database** | Upstash Redis (Redis) | Serverless key-value storage |
 | **Dev Storage** | In-memory Map | Local testing without external dependencies |
 | **Deployment** | Vercel | Serverless platform with edge network |
 | **RSS Generation** | rss (npm package) | RSS 2.0 XML generation |
@@ -50,7 +50,7 @@ The Scholarship RSS Feed Service is built on **Next.js 14+** (App Router) and de
 │  │        ↓                 ↓              │ │
 │  │  ┌──────────┐     ┌──────────┐         │ │
 │  │  │ Dev Mode │     │   Prod   │         │ │
-│  │  │ (In-Mem) │     │(Vercel KV│         │ │
+│  │  │ (In-Mem) │     │(Upstash Redis│         │ │
 │  │  └──────────┘     └─────┬────┘         │ │
 │  │                          │              │ │
 │  │  ┌──────────────────────↓──┐           │ │
@@ -84,7 +84,7 @@ scholarship-rss/
 │   │   └── globals.css               # Global styles
 │   └── lib/
 │       ├── types.ts                  # TypeScript interfaces
-│       ├── data.ts                   # Vercel KV operations
+│       ├── data.ts                   # Upstash Redis operations
 │       ├── data.dev.ts               # In-memory mock storage
 │       ├── data.factory.ts           # Environment-based selector
 │       └── auth.ts                   # API key validation
@@ -117,7 +117,7 @@ export const {
   getScholarshipCount,
 } = isDevelopment
   ? require("./data.dev")    // In-memory for local dev
-  : require("./data");        // Vercel KV for production
+  : require("./data");        // Upstash Redis for production
 ```
 
 **Benefits:**
@@ -127,7 +127,7 @@ export const {
 
 #### Production Storage (`data.ts`)
 
-**Technology:** Vercel KV (Redis)
+**Technology:** Upstash Redis (Redis)
 
 **Data Structure:**
 ```
@@ -273,7 +273,7 @@ const scholarshipIds = new Set<string>();
 
 **Implementation:**
 ```typescript
-const apiKey = process.env.ZAPIER_API_KEY;
+const apiKey = process.env.SCHOLARSHIP_RSS_API_KEY;
 
 // Check Authorization header
 const authHeader = request.headers.get("authorization");
@@ -318,9 +318,9 @@ return false;
    └→ Calls data layer
 
 5. Data Layer Factory
-   └→ Selects Vercel KV (production)
+   └→ Selects Upstash Redis (production)
 
-6. Vercel KV
+6. Upstash Redis
    └→ Generates unique ID
    └→ Stores scholarship data
    └→ Adds ID to set
@@ -345,9 +345,9 @@ return false;
    └→ Calls data layer
 
 4. Data Layer Factory
-   └→ Selects Vercel KV (production)
+   └→ Selects Upstash Redis (production)
 
-5. Vercel KV
+5. Upstash Redis
    └→ Fetches all scholarship IDs
    └→ Fetches all scholarship data in parallel
    └→ Sorts by creation date
@@ -370,9 +370,9 @@ return false;
 | Environment | NODE_ENV | Storage Used | KV Required |
 |-------------|----------|--------------|-------------|
 | Local Dev | `development` | In-memory Map | No |
-| Vercel Preview | `production` | Vercel KV | Yes |
-| Vercel Production | `production` | Vercel KV | Yes |
-| Build Time | `production` | Vercel KV | Yes* |
+| Vercel Preview | `production` | Upstash Redis | Yes |
+| Vercel Production | `production` | Upstash Redis | Yes |
+| Build Time | `production` | Upstash Redis | Yes* |
 
 *During build, routes are compiled but data isn't actually fetched (dynamic routes).
 
@@ -386,7 +386,7 @@ Development:
 
 Production:
 ```
-🔧 [DATA LAYER] Using production storage (Vercel KV)
+🔧 [DATA LAYER] Using production storage (Upstash Redis)
 ```
 
 ## Performance Optimizations
@@ -431,14 +431,14 @@ Cache-Control: s-maxage=3600, stale-while-revalidate=18000
 
 ### Current Capacity
 
-- **Vercel KV:** Can handle millions of reads/writes per month
+- **Upstash Redis:** Can handle millions of reads/writes per month
 - **Redis Sets:** O(1) operations for add/remove
 - **Serverless Functions:** Auto-scale to handle traffic spikes
 - **Edge Caching:** Reduces load on origin
 
 ### If You Outgrow Current Setup
 
-**Option 1: Upgrade Vercel KV Tier**
+**Option 1: Upgrade Upstash Redis Tier**
 - Increase storage capacity
 - Higher request limits
 
@@ -542,9 +542,9 @@ Live in <30 seconds
 ### Environment Variables
 
 Set in Vercel dashboard:
-- `ZAPIER_API_KEY` - API authentication
-- `NEXT_PUBLIC_SITE_URL` - Site URL for RSS feed
-- `KV_*` - Vercel KV credentials (auto-injected)
+- `SCHOLARSHIP_RSS_API_KEY` - API authentication
+- `SCHOLARSHIP_RSS_SITE_URL` - Site URL for RSS feed
+- `KV_*` - Upstash Redis credentials (auto-injected)
 
 ### Zero-Downtime Deployment
 

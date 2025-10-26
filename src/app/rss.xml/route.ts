@@ -14,7 +14,7 @@ export async function GET() {
 
     // Determine the site URL (use environment variable or fallback)
     const siteUrl =
-      process.env.NEXT_PUBLIC_SITE_URL || "https://your-site.vercel.app";
+      process.env.SCHOLARSHIP_RSS_SITE_URL || "https://your-site.vercel.app";
 
     // Initialize RSS feed
     const feed = new RSS({

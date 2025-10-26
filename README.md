@@ -69,17 +69,20 @@ cp .env.example .env.local
 Update `.env.local` with your values:
 
 ```env
-# Vercel KV (from Vercel dashboard)
-KV_URL=your_kv_url
-KV_REST_API_URL=your_rest_api_url
-KV_REST_API_TOKEN=your_token
-KV_REST_API_READ_ONLY_TOKEN=your_read_only_token
+# Upstash Redis (from Upstash console)
+SCHOLARSHIP_RSS_REDIS_URL=your-redis-url
+SCHOLARSHIP_RSS_REDIS_REST_URL=your-redis-rest-url
+SCHOLARSHIP_RSS_REDIS_REST_TOKEN=your-redis-rest-token
+SCHOLARSHIP_RSS_REDIS_REST_READ_ONLY_TOKEN=your-redis-read-only-token
 
 # Generate a secure API key
-ZAPIER_API_KEY=your-secret-api-key-here
+SCHOLARSHIP_RSS_API_KEY=your-secret-api-key-here
 
 # Your site URL
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
+SCHOLARSHIP_RSS_SITE_URL=http://localhost:3000
+
+# Max scholarships (optional, defaults to 100)
+SCHOLARSHIP_RSS_MAX_SCHOLARSHIPS=100
 ```
 
 **Generate a secure API key:**
@@ -94,8 +97,9 @@ In your Vercel project dashboard:
 
 1. Go to **Settings** → **Environment Variables**
 2. Add all the KV variables (automatically added when you connect KV)
-3. Add `ZAPIER_API_KEY` with your generated key
-4. Add `NEXT_PUBLIC_SITE_URL` with your production URL
+3. Add `SCHOLARSHIP_RSS_API_KEY` with your generated key
+4. Add `SCHOLARSHIP_RSS_SITE_URL` with your production URL
+5. Add Upstash Redis environment variables from your Upstash dashboard
 
 ### 5. Deploy to Vercel
 
@@ -279,7 +283,7 @@ Dynamic RSS feed of all scholarships (public endpoint).
    **Headers:**
    ```
    Content-Type: application/json
-   X-API-Key: YOUR_ZAPIER_API_KEY
+   X-API-Key: YOUR_SCHOLARSHIP_RSS_API_KEY
    ```
 
 5. Test the Zap and activate it
@@ -311,8 +315,8 @@ Visit:
 
 You only need to set:
 ```env
-ZAPIER_API_KEY=test-api-key-for-local-dev
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
+SCHOLARSHIP_RSS_API_KEY=test-api-key-for-local-dev
+SCHOLARSHIP_RSS_SITE_URL=http://localhost:3000
 ```
 
 KV variables are not required locally!
@@ -400,7 +404,7 @@ interface Scholarship {
 
 ### "Unauthorized: Invalid or missing API key"
 
-- Ensure `ZAPIER_API_KEY` is set in environment variables
+- Ensure `SCHOLARSHIP_RSS_API_KEY` is set in environment variables
 - Check that the API key in your request matches the environment variable
 - Verify the header name is `Authorization: Bearer KEY` or `X-API-Key: KEY`
 

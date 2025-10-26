@@ -18,13 +18,13 @@ cp .env.example .env.local
 
 Edit `.env.local`:
 ```env
-ZAPIER_API_KEY=test-api-key-for-local-dev
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
+SCHOLARSHIP_RSS_API_KEY=test-api-key-for-local-dev
+SCHOLARSHIP_RSS_SITE_URL=http://localhost:3000
 ```
 
 **Note:**
 - You can use any API key for local testing
-- **No Vercel KV setup required locally!** The app automatically uses in-memory storage in development mode
+- **No Upstash Redis setup required locally!** The app automatically uses in-memory storage in development mode
 - Data persists while dev server is running, resets on restart (perfect for testing)
 
 ### 3. Start Development Server
@@ -116,7 +116,7 @@ See [Deployment Guide](./docs/deployment.md) for detailed deployment instruction
 
 4. Add API key:
    - Generate: `openssl rand -base64 32`
-   - Add to Vercel: Settings → Environment Variables → `ZAPIER_API_KEY`
+   - Add to Vercel: Settings → Environment Variables → `SCHOLARSHIP_RSS_API_KEY`
 
 5. Redeploy and test!
 
@@ -252,12 +252,13 @@ openssl rand -base64 32
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `ZAPIER_API_KEY` | API key for authentication | Yes |
-| `NEXT_PUBLIC_SITE_URL` | Your site URL | Yes |
-| `KV_URL` | Vercel KV URL | Yes (production) |
-| `KV_REST_API_URL` | Vercel KV REST API URL | Yes (production) |
-| `KV_REST_API_TOKEN` | Vercel KV token | Yes (production) |
-| `KV_REST_API_READ_ONLY_TOKEN` | Vercel KV read-only token | Yes (production) |
+| `SCHOLARSHIP_RSS_API_KEY` | API key for authentication | Yes |
+| `SCHOLARSHIP_RSS_SITE_URL` | Your site URL | Yes |
+| `SCHOLARSHIP_RSS_MAX_SCHOLARSHIPS` | Max scholarships (default: 100) | No |
+| `SCHOLARSHIP_RSS_REDIS_URL` | Upstash Redis URL | Yes (production) |
+| `SCHOLARSHIP_RSS_REDIS_REST_URL` | Upstash Redis REST URL | Yes (production) |
+| `SCHOLARSHIP_RSS_REDIS_REST_TOKEN` | Upstash Redis token | Yes (production) |
+| `SCHOLARSHIP_RSS_REDIS_REST_READ_ONLY_TOKEN` | Upstash Redis read-only token | No |
 
 ## Troubleshooting
 
@@ -281,7 +282,7 @@ npx tsc --noEmit
 2. Or use a local Redis instance
 
 ### API Returns 401
-- Check that `ZAPIER_API_KEY` is set
+- Check that `SCHOLARSHIP_RSS_API_KEY` is set
 - Verify the API key in your request headers
 - Ensure header name is `X-API-Key` or `Authorization: Bearer`
 

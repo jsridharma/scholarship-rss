@@ -61,7 +61,7 @@ Step-by-step guide to deploy to Vercel.
 
 **Contents:**
 - Vercel setup
-- Vercel KV configuration
+- Upstash Redis configuration
 - Environment variables
 - Testing deployment
 - Troubleshooting
@@ -181,7 +181,7 @@ When updating documentation:
 
 - **Framework:** Next.js 14+
 - **Language:** TypeScript
-- **Database:** Vercel KV (Redis)
+- **Database:** Upstash Redis (Redis)
 - **Deployment:** Vercel
 - **Last Updated:** October 2025
 

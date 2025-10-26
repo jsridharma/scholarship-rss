@@ -99,7 +99,7 @@ function parseDeadline(deadline: string): Date | null {
 export async function enforceMaxSize(): Promise<number> {
   try {
     const maxScholarships = parseInt(
-      process.env.MAX_SCHOLARSHIPS || "100",
+      process.env.SCHOLARSHIP_RSS_MAX_SCHOLARSHIPS || "100",
       10
     );
     const allScholarships = await getAllScholarships();

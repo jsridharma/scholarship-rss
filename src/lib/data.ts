@@ -1,8 +1,16 @@
-import { kv } from "@vercel/kv";
+import { Redis } from "@upstash/redis";
 import { Scholarship, CreateScholarshipInput } from "./types";
 
 /**
- * Key used to store the list of all scholarship IDs in Vercel KV
+ * Initialize Upstash Redis client with custom environment variables
+ */
+const redis = new Redis({
+  url: process.env.SCHOLARSHIP_RSS_REDIS_REST_URL!,
+  token: process.env.SCHOLARSHIP_RSS_REDIS_REST_TOKEN!,
+});
+
+/**
+ * Key used to store the list of all scholarship IDs in Redis
  */
 const SCHOLARSHIP_IDS_KEY = "scholarship:ids";
 
@@ -28,7 +36,7 @@ export async function getScholarshipById(
   id: string
 ): Promise<Scholarship | null> {
   try {
-    const scholarship = await kv.get<Scholarship>(
+    const scholarship = await redis.get<Scholarship>(
       `${SCHOLARSHIP_KEY_PREFIX}${id}`
     );
     return scholarship;
@@ -58,14 +66,14 @@ export async function findScholarshipByLink(
 }
 
 /**
- * Gets all scholarships from Vercel KV
+ * Gets all scholarships from Redis
  *
  * @returns Array of all scholarships, sorted by creation date (newest first)
  */
 export async function getAllScholarships(): Promise<Scholarship[]> {
   try {
     // Get the list of all scholarship IDs
-    const ids = (await kv.smembers(SCHOLARSHIP_IDS_KEY)) as string[];
+    const ids = (await redis.smembers(SCHOLARSHIP_IDS_KEY)) as string[];
 
     if (!ids || ids.length === 0) {
       return [];
@@ -116,7 +124,7 @@ function parseDeadline(deadline: string): Date | null {
 export async function enforceMaxSize(): Promise<number> {
   try {
     const maxScholarships = parseInt(
-      process.env.MAX_SCHOLARSHIPS || "100",
+      process.env.SCHOLARSHIP_RSS_MAX_SCHOLARSHIPS || "100",
       10
     );
     const scholarships = await getAllScholarships();
@@ -189,7 +197,7 @@ export async function enforceMaxSize(): Promise<number> {
 }
 
 /**
- * Adds a new scholarship to Vercel KV
+ * Adds a new scholarship to Redis
  * Handles deduplication by link URL and enforces max size limit
  *
  * @param input - The scholarship data to add
@@ -231,10 +239,10 @@ export async function addScholarship(
     };
 
     // Store the scholarship data
-    await kv.set(`${SCHOLARSHIP_KEY_PREFIX}${id}`, scholarship);
+    await redis.set(`${SCHOLARSHIP_KEY_PREFIX}${id}`, scholarship);
 
     // Add the ID to the set of all scholarship IDs
-    await kv.sadd(SCHOLARSHIP_IDS_KEY, id);
+    await redis.sadd(SCHOLARSHIP_IDS_KEY, id);
 
     // Enforce max size limit (delete oldest/expired if needed)
     const deletedCount = await enforceMaxSize();
@@ -260,10 +268,10 @@ export async function addScholarship(
 export async function deleteScholarship(id: string): Promise<boolean> {
   try {
     // Remove from the IDs set
-    await kv.srem(SCHOLARSHIP_IDS_KEY, id);
+    await redis.srem(SCHOLARSHIP_IDS_KEY, id);
 
     // Delete the scholarship data
-    await kv.del(`${SCHOLARSHIP_KEY_PREFIX}${id}`);
+    await redis.del(`${SCHOLARSHIP_KEY_PREFIX}${id}`);
 
     return true;
   } catch (error) {
@@ -273,14 +281,14 @@ export async function deleteScholarship(id: string): Promise<boolean> {
 }
 
 /**
- * Deletes all scholarships from Vercel KV
+ * Deletes all scholarships from Redis
  *
  * @returns The number of scholarships deleted
  */
 export async function deleteAllScholarships(): Promise<number> {
   try {
     // Get all scholarship IDs
-    const ids = (await kv.smembers(SCHOLARSHIP_IDS_KEY)) as string[];
+    const ids = (await redis.smembers(SCHOLARSHIP_IDS_KEY)) as string[];
 
     if (!ids || ids.length === 0) {
       return 0;
@@ -290,12 +298,12 @@ export async function deleteAllScholarships(): Promise<number> {
 
     // Delete all scholarship data
     const deletePromises = ids.map((id) =>
-      kv.del(`${SCHOLARSHIP_KEY_PREFIX}${id}`)
+      redis.del(`${SCHOLARSHIP_KEY_PREFIX}${id}`)
     );
     await Promise.all(deletePromises);
 
     // Clear the IDs set
-    await kv.del(SCHOLARSHIP_IDS_KEY);
+    await redis.del(SCHOLARSHIP_IDS_KEY);
 
     console.log(`Deleted all scholarships (${count} total)`);
 
@@ -313,7 +321,7 @@ export async function deleteAllScholarships(): Promise<number> {
  */
 export async function getScholarshipCount(): Promise<number> {
   try {
-    const count = await kv.scard(SCHOLARSHIP_IDS_KEY);
+    const count = await redis.scard(SCHOLARSHIP_IDS_KEY);
     return count || 0;
   } catch (error) {
     console.error("Error getting scholarship count:", error);

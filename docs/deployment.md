@@ -43,7 +43,7 @@ Vercel will automatically detect Next.js. You don't need to change any build set
 
 Click "Deploy" (you'll configure environment variables in the next step)
 
-### 4. Set Up Vercel KV
+### 4. Set Up Upstash Redis
 
 1. Go to your Vercel project dashboard
 2. Click the **Storage** tab
@@ -54,10 +54,10 @@ Click "Deploy" (you'll configure environment variables in the next step)
 7. Click **Create**
 
 Vercel will automatically add the KV environment variables to your project:
-- `KV_URL`
-- `KV_REST_API_URL`
-- `KV_REST_API_TOKEN`
-- `KV_REST_API_READ_ONLY_TOKEN`
+- `SCHOLARSHIP_RSS_REDIS_URL`
+- `SCHOLARSHIP_RSS_REDIS_REST_URL`
+- `SCHOLARSHIP_RSS_REDIS_REST_TOKEN`
+- `SCHOLARSHIP_RSS_REDIS_REST_READ_ONLY_TOKEN`
 
 ### 5. Generate API Key
 
@@ -76,10 +76,10 @@ Copy the output (e.g., `abc123XYZ...`)
 
 | Name | Value | Environment |
 |------|-------|-------------|
-| `ZAPIER_API_KEY` | Your generated API key | Production, Preview, Development |
-| `NEXT_PUBLIC_SITE_URL` | Your Vercel URL (e.g., `https://scholarship-rss.vercel.app`) | Production |
-| `NEXT_PUBLIC_SITE_URL` | Your preview URL or `https://your-app-git-main.vercel.app` | Preview |
-| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | Development |
+| `SCHOLARSHIP_RSS_API_KEY` | Your generated API key | Production, Preview, Development |
+| `SCHOLARSHIP_RSS_SITE_URL` | Your Vercel URL (e.g., `https://scholarship-rss.vercel.app`) | Production |
+| `SCHOLARSHIP_RSS_SITE_URL` | Your preview URL or `https://your-app-git-main.vercel.app` | Preview |
+| `SCHOLARSHIP_RSS_SITE_URL` | `http://localhost:3000` | Development |
 
 **Note:** KV variables are automatically added when you create the KV database.
 
@@ -197,7 +197,7 @@ Share this URL with RSS readers or services that need it.
 ### API Returns 401 Unauthorized
 
 **Check API key:**
-1. Ensure `ZAPIER_API_KEY` is set in Vercel environment variables
+1. Ensure `SCHOLARSHIP_RSS_API_KEY` is set in Vercel environment variables
 2. Verify you're sending the correct header: `X-API-Key` or `Authorization: Bearer`
 3. Ensure the API key matches exactly (no extra spaces)
 
@@ -224,11 +224,11 @@ If no scholarships exist, add one via the POST endpoint.
 2. Click **Add**
 3. Enter your domain name
 4. Follow DNS configuration instructions
-5. Update `NEXT_PUBLIC_SITE_URL` environment variable to your custom domain
+5. Update `SCHOLARSHIP_RSS_SITE_URL` environment variable to your custom domain
 
 ## Security Best Practices
 
-- [ ] Keep your `ZAPIER_API_KEY` secret
+- [ ] Keep your `SCHOLARSHIP_RSS_API_KEY` secret
 - [ ] Rotate API key periodically
 - [ ] Monitor Vercel logs for suspicious activity
 - [ ] Use Vercel's built-in DDoS protection

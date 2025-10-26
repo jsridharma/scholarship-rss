@@ -14,7 +14,7 @@ NC='\033[0m' # No Color
 
 # Configuration
 BASE_URL="${BASE_URL:-http://localhost:3000}"
-API_KEY="${API_KEY:-test-api-key-for-local-dev}"
+API_KEY="${SCHOLARSHIP_RSS_API_KEY:-test-api-key-for-local-dev}"
 
 # Test counters
 TOTAL_TESTS=0

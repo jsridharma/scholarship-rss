@@ -11,11 +11,11 @@
 **How It Works:**
 - Automatically detects environment using `NODE_ENV === 'development'`
 - In development: Uses in-memory Map storage (no Redis/KV needed)
-- In production: Uses Vercel KV
+- In production: Uses Upstash Redis
 - Same interface for both - seamless transition
 
 **Benefits:**
-- No Vercel KV setup required for local testing
+- No Upstash Redis setup required for local testing
 - Fast iteration and testing
 - Data persists while dev server runs, resets on restart
 - Perfect for testing without affecting production data
@@ -181,7 +181,7 @@ npm install
 
 # 2. Configure environment
 cp .env.example .env.local
-# Edit .env.local - only need ZAPIER_API_KEY for local dev
+# Edit .env.local - only need SCHOLARSHIP_RSS_API_KEY for local dev
 
 # 3. Start dev server (uses mock storage automatically)
 npm run dev
@@ -204,7 +204,7 @@ curl -X DELETE http://localhost:3000/api/scholarships \
 ## Production Deployment
 
 The implementation works seamlessly in production:
-- Vercel KV automatically used when `NODE_ENV !== 'development'`
+- Upstash Redis automatically used when `NODE_ENV !== 'development'`
 - Same API interface
 - Same DELETE endpoints with authentication
 - All features production-ready
@@ -236,7 +236,7 @@ The implementation works seamlessly in production:
 The scholarship RSS feed service now has:
 - ✅ Complete CRUD operations (Create, Read, Delete)
 - ✅ Local development without external dependencies
-- ✅ Production-ready with Vercel KV
+- ✅ Production-ready with Upstash Redis
 - ✅ Comprehensive documentation
 - ✅ Full test coverage
 

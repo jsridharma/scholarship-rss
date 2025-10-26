@@ -6,13 +6,13 @@ PROJECT OVERVIEW
 ----------------
 A production-ready Next.js application that provides a dynamic RSS feed for 
 scholarship information. Features automated updates via Zapier, secure API 
-endpoints, and persistent storage using Vercel KV.
+endpoints, and persistent storage using Upstash Redis.
 
 TECH STACK
 ----------
 - Framework: Next.js 14+ (App Router)
 - Language: TypeScript
-- Database: Vercel KV (Redis)
+- Database: Upstash Redis (Redis)
 - Deployment: Vercel
 - Integration: Zapier Webhooks
 - RSS Generation: rss npm package
@@ -38,7 +38,7 @@ scholarship-rss/
 │   │   └── layout.tsx                 # App layout
 │   └── lib/
 │       ├── types.ts                   # TypeScript interfaces
-│       ├── data.ts                    # Vercel KV operations
+│       ├── data.ts                    # Upstash Redis operations
 │       └── auth.ts                    # API key validation
 ├── .env.local                         # Local environment variables
 ├── .env.example                       # Environment template
@@ -67,12 +67,12 @@ ENDPOINTS
 ENVIRONMENT VARIABLES
 ---------------------
 Required for Production:
-- ZAPIER_API_KEY              # API authentication key
-- NEXT_PUBLIC_SITE_URL        # Your Vercel URL
-- KV_URL                      # Vercel KV connection URL
-- KV_REST_API_URL             # Vercel KV REST API URL
-- KV_REST_API_TOKEN           # Vercel KV auth token
-- KV_REST_API_READ_ONLY_TOKEN # Vercel KV read-only token
+- SCHOLARSHIP_RSS_API_KEY              # API authentication key
+- SCHOLARSHIP_RSS_SITE_URL        # Your Vercel URL
+- SCHOLARSHIP_RSS_REDIS_URL                      # Upstash Redis connection URL
+- SCHOLARSHIP_RSS_REDIS_REST_URL             # Upstash Redis REST API URL
+- SCHOLARSHIP_RSS_REDIS_REST_TOKEN           # Upstash Redis auth token
+- SCHOLARSHIP_RSS_REDIS_REST_READ_ONLY_TOKEN # Upstash Redis read-only token
 
 DATA MODEL
 ----------
@@ -107,9 +107,9 @@ DEPLOYMENT STEPS
 ----------------
 1. Push to GitHub
 2. Import to Vercel
-3. Create Vercel KV database
-4. Add ZAPIER_API_KEY environment variable
-5. Add NEXT_PUBLIC_SITE_URL environment variable
+3. Create Upstash Redis database
+4. Add SCHOLARSHIP_RSS_API_KEY environment variable
+5. Add SCHOLARSHIP_RSS_SITE_URL environment variable
 6. Redeploy
 7. Test endpoints
 8. Configure Zapier webhook
@@ -173,7 +173,7 @@ NEXT STEPS
 ----------
 1. ✅ Project setup complete
 2. ⏳ Deploy to Vercel
-3. ⏳ Configure Vercel KV
+3. ⏳ Configure Upstash Redis
 4. ⏳ Set up Zapier integration
 5. ⏳ Add first scholarship
 6. ⏳ Share RSS feed URL
@@ -184,7 +184,7 @@ SUPPORT RESOURCES
 - Deployment Guide: ./DEPLOYMENT.md
 - Zapier Guide: ./ZAPIER_SETUP.md
 - Next.js Docs: https://nextjs.org/docs
-- Vercel KV Docs: https://vercel.com/docs/storage/vercel-kv
+- Upstash Redis Docs: https://vercel.com/docs/storage/vercel-kv
 - Zapier Help: https://help.zapier.com
 
 BUILD STATUS

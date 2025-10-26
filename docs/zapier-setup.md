@@ -14,7 +14,7 @@ Zapier will:
 
 - [ ] Zapier account (free tier works)
 - [ ] Deployed Scholarship RSS Feed Service on Vercel
-- [ ] Your API key (`ZAPIER_API_KEY` from Vercel environment variables)
+- [ ] Your API key (`SCHOLARSHIP_RSS_API_KEY` from Vercel environment variables)
 - [ ] Data source with scholarship information
 
 ## Setup Instructions
@@ -123,7 +123,7 @@ Click **+** under Headers to add:
 | `X-API-Key` | Your API key from Vercel |
 
 **Important:** Get your API key from:
-- Vercel Dashboard → Your Project → Settings → Environment Variables → `ZAPIER_API_KEY`
+- Vercel Dashboard → Your Project → Settings → Environment Variables → `SCHOLARSHIP_RSS_API_KEY`
 
 #### Wrap Request in Array
 Leave this **OFF**
