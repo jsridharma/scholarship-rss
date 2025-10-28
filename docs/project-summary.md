@@ -69,10 +69,10 @@ ENVIRONMENT VARIABLES
 Required for Production:
 - SCHOLARSHIP_RSS_API_KEY              # API authentication key
 - SCHOLARSHIP_RSS_SITE_URL        # Your Vercel URL
-- SCHOLARSHIP_RSS_REDIS_URL                      # Upstash Redis connection URL
-- SCHOLARSHIP_RSS_REDIS_REST_URL             # Upstash Redis REST API URL
-- SCHOLARSHIP_RSS_REDIS_REST_TOKEN           # Upstash Redis auth token
-- SCHOLARSHIP_RSS_REDIS_REST_READ_ONLY_TOKEN # Upstash Redis read-only token
+- SCHOLARSHIP_RSS_KV_URL                      # Upstash Redis connection URL
+- SCHOLARSHIP_RSS_KV_REST_API_URL             # Upstash Redis REST API URL
+- SCHOLARSHIP_RSS_KV_REST_API_TOKEN           # Upstash Redis auth token
+- SCHOLARSHIP_RSS_KV_REST_API_READ_ONLY_TOKEN # Upstash Redis read-only token
 
 DATA MODEL
 ----------

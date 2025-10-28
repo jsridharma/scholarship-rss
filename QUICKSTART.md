@@ -92,6 +92,15 @@ curl -X DELETE http://localhost:3000/api/scholarships \
 
 **Tip:** Data automatically resets when you restart the dev server, so manual cleanup is optional!
 
+### Testing with Production Database Locally (Optional)
+
+If you want to test with your production Upstash Redis database:
+
+1. Create `.env.prod` with production credentials
+2. Run: `npm run dev:prod`
+
+This connects to production Redis while running locally. **⚠️ Warning:** You'll be modifying production data!
+
 ## Deploy to Vercel (10 minutes)
 
 See [Deployment Guide](./docs/deployment.md) for detailed deployment instructions.
@@ -255,10 +264,10 @@ openssl rand -base64 32
 | `SCHOLARSHIP_RSS_API_KEY` | API key for authentication | Yes |
 | `SCHOLARSHIP_RSS_SITE_URL` | Your site URL | Yes |
 | `SCHOLARSHIP_RSS_MAX_SCHOLARSHIPS` | Max scholarships (default: 100) | No |
-| `SCHOLARSHIP_RSS_REDIS_URL` | Upstash Redis URL | Yes (production) |
-| `SCHOLARSHIP_RSS_REDIS_REST_URL` | Upstash Redis REST URL | Yes (production) |
-| `SCHOLARSHIP_RSS_REDIS_REST_TOKEN` | Upstash Redis token | Yes (production) |
-| `SCHOLARSHIP_RSS_REDIS_REST_READ_ONLY_TOKEN` | Upstash Redis read-only token | No |
+| `SCHOLARSHIP_RSS_KV_URL` | Upstash Redis URL | Yes (production) |
+| `SCHOLARSHIP_RSS_KV_REST_API_URL` | Upstash Redis REST URL | Yes (production) |
+| `SCHOLARSHIP_RSS_KV_REST_API_TOKEN` | Upstash Redis token | Yes (production) |
+| `SCHOLARSHIP_RSS_KV_REST_API_READ_ONLY_TOKEN` | Upstash Redis read-only token | No |
 
 ## Troubleshooting
 

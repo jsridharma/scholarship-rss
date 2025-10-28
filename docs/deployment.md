@@ -54,10 +54,10 @@ Click "Deploy" (you'll configure environment variables in the next step)
 7. Click **Create**
 
 Vercel will automatically add the KV environment variables to your project:
-- `SCHOLARSHIP_RSS_REDIS_URL`
-- `SCHOLARSHIP_RSS_REDIS_REST_URL`
-- `SCHOLARSHIP_RSS_REDIS_REST_TOKEN`
-- `SCHOLARSHIP_RSS_REDIS_REST_READ_ONLY_TOKEN`
+- `SCHOLARSHIP_RSS_KV_URL`
+- `SCHOLARSHIP_RSS_KV_REST_API_URL`
+- `SCHOLARSHIP_RSS_KV_REST_API_TOKEN`
+- `SCHOLARSHIP_RSS_KV_REST_API_READ_ONLY_TOKEN`
 
 ### 5. Generate API Key
 

@@ -5,8 +5,8 @@ import { Scholarship, CreateScholarshipInput } from "./types";
  * Initialize Upstash Redis client with custom environment variables
  */
 const redis = new Redis({
-  url: process.env.SCHOLARSHIP_RSS_REDIS_REST_URL!,
-  token: process.env.SCHOLARSHIP_RSS_REDIS_REST_TOKEN!,
+  url: process.env.SCHOLARSHIP_RSS_KV_REST_API_URL!,
+  token: process.env.SCHOLARSHIP_RSS_KV_REST_API_TOKEN!,
 });
 
 /**

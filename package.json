@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:prod": "cross-env USE_PRODUCTION_DB=true dotenv -e .env.prod -- next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
@@ -21,6 +22,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/rss": "^0.0.32",
+    "cross-env": "^7.0.3",
+    "dotenv-cli": "^7.4.2",
     "eslint": "^9",
     "eslint-config-next": "16.0.0",
     "tailwindcss": "^4",

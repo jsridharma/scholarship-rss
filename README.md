@@ -70,10 +70,10 @@ Update `.env.local` with your values:
 
 ```env
 # Upstash Redis (from Upstash console)
-SCHOLARSHIP_RSS_REDIS_URL=your-redis-url
-SCHOLARSHIP_RSS_REDIS_REST_URL=your-redis-rest-url
-SCHOLARSHIP_RSS_REDIS_REST_TOKEN=your-redis-rest-token
-SCHOLARSHIP_RSS_REDIS_REST_READ_ONLY_TOKEN=your-redis-read-only-token
+SCHOLARSHIP_RSS_KV_URL=your-redis-url
+SCHOLARSHIP_RSS_KV_REST_API_URL=your-redis-rest-url
+SCHOLARSHIP_RSS_KV_REST_API_TOKEN=your-redis-rest-token
+SCHOLARSHIP_RSS_KV_REST_API_READ_ONLY_TOKEN=your-redis-read-only-token
 
 # Generate a secure API key
 SCHOLARSHIP_RSS_API_KEY=your-secret-api-key-here
@@ -308,7 +308,7 @@ Visit:
 **How it works:**
 - In development (`NODE_ENV === 'development'`), the app uses `src/lib/data.dev.ts` with in-memory storage
 - Data persists while the server is running but resets on restart (perfect for testing)
-- No Vercel KV configuration needed locally
+- No Upstash Redis configuration needed locally
 - Same interface as production - seamless transition when deploying
 
 **Environment Variables for Local Development:**
@@ -319,7 +319,29 @@ SCHOLARSHIP_RSS_API_KEY=test-api-key-for-local-dev
 SCHOLARSHIP_RSS_SITE_URL=http://localhost:3000
 ```
 
-KV variables are not required locally!
+Redis/KV variables are not required locally!
+
+### Testing with Production Database Locally
+
+If you want to test with your production Upstash Redis database locally:
+
+1. **Create `.env.prod`** with your production credentials:
+   ```env
+   SCHOLARSHIP_RSS_KV_URL=your-production-kv-url
+   SCHOLARSHIP_RSS_KV_REST_API_URL=your-production-kv-rest-url
+   SCHOLARSHIP_RSS_KV_REST_API_TOKEN=your-production-token
+   SCHOLARSHIP_RSS_API_KEY=your-production-api-key
+   SCHOLARSHIP_RSS_SITE_URL=http://localhost:3000
+   ```
+
+2. **Run the dev:prod script:**
+   ```bash
+   npm run dev:prod
+   ```
+
+This runs the development server but connects to your production Upstash Redis database. Perfect for testing production data locally without deploying.
+
+**Warning:** Be careful when using `dev:prod` as you'll be reading/writing to your production database!
 
 ### Testing the API Locally
 
